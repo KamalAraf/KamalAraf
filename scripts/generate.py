@@ -1,12 +1,10 @@
-"""Render profile.svg: name header + contributions, commits, visitors and streak. Stdlib only."""
-import json, os, re, urllib.request
+"""Write stats.json (contributions, commits, streaks) for the live card in api/card.js. Stdlib only."""
+import json, os, urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 LOGIN = "KamalAraf"
 ROOT = Path(__file__).resolve().parent.parent
-# The README's hidden pixel counts visits; query_only reads the count without adding one.
-VISITORS_URL = "https://visitor-badge.laobi.icu/badge?page_id=KamalAraf.KamalAraf&query_only=true"
 
 QUERY = """query($login:String!,$from:DateTime!,$to:DateTime!){user(login:$login){
   createdAt
@@ -54,8 +52,7 @@ def fetch(token):
     days = {}
     while start < now:  # the API returns at most one year per call
         end = min(start + timedelta(days=365), now)
-        user = gql(token, {"login": LOGIN, "from": start.isoformat(), "to": end.isoformat()})
-        cc = user["contributionsCollection"]
+        cc = gql(token, {"login": LOGIN, "from": start.isoformat(), "to": end.isoformat()})["contributionsCollection"]
         commits += cc["totalCommitContributions"]
         total += cc["contributionCalendar"]["totalContributions"]
         for week in cc["contributionCalendar"]["weeks"]:
@@ -63,40 +60,9 @@ def fetch(token):
                 days[d["date"]] = d["contributionCount"]
         start = end
     current, longest = streaks([days[k] for k in sorted(days)])
-    badge = urllib.request.urlopen(urllib.request.Request(VISITORS_URL, headers={"User-Agent": "profile-stats"}), timeout=30).read().decode()
-    visitors = int(re.findall(r">(\d+)</text>", badge)[-1])
-    return {"commits": commits, "visitors": visitors, "total": total, "current": current, "longest": longest}
-
-
-def render(s):
-    fonts = (ROOT / "assets" / "fonts.css").read_text()
-    n = lambda v: f"{v:,}"
-    day = lambda v: "day" if v == 1 else "days"
-    cols = [("Contributions", n(s["total"])), ("Commits", n(s["commits"])), ("Visitors", n(s["visitors"]))]
-    # 4-column grid between x=56 and x=804; the streak column sits in a light red tile.
-    stats = "".join(
-        f'<text x="{56 + i * 187}" y="174" class="label">{label.upper()}</text>'
-        f'<text x="{56 + i * 187}" y="222" class="num">{value}</text>'
-        for i, (label, value) in enumerate(cols)
-    )
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="860" height="272" viewBox="0 0 860 272">
-<title>Kafff_ (Kamal Araf)</title>
-<style>{fonts}
-.label{{font:500 11px 'Sans',sans-serif;letter-spacing:1.8px;fill:#8A837A}}
-.num{{font:420 40px 'SansNum',sans-serif;fill:#1C1A17;letter-spacing:-0.5px;font-variant-numeric:lining-nums tabular-nums}}
-.unit{{font:500 13px 'Sans',sans-serif;letter-spacing:0.4px}}
-</style>
-<rect x="0.5" y="0.5" width="859" height="271" rx="18" fill="#F7F3EC" stroke="#E6DED2"/>
-<text x="56" y="94" style="font:60px 'Serif',serif;fill:#1C1A17">Kafff_<tspan dx="16" style="font-size:32px;fill:#8A837A">(Kamal Araf)</tspan></text>
-<line x1="56" y1="128" x2="804" y2="128" stroke="#E6DED2"/>
-{stats}
-<rect x="597" y="148" width="207" height="96" rx="14" fill="#F8E5E1"/>
-<text x="617" y="174" class="label" style="fill:#B0574B">STREAK · BEST {s["longest"]}</text>
-<text x="617" y="222" class="num" style="fill:#7E2F25">{s["current"]}<tspan dx="8" class="unit" style="fill:#B0574B">{day(s["current"]).upper()}</tspan></text>
-</svg>
-"""
+    return {"total": total, "commits": commits, "current": current, "longest": longest}
 
 
 if __name__ == "__main__":
-    (ROOT / "profile.svg").write_text(render(fetch(os.environ["GH_TOKEN"])), encoding="utf-8")
-    print("profile.svg updated")
+    (ROOT / "stats.json").write_text(json.dumps(fetch(os.environ["GH_TOKEN"]), indent=2) + "\n", encoding="utf-8")
+    print("stats.json updated")
