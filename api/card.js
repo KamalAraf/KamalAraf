@@ -44,14 +44,14 @@ function render(s, v) {
     .join("");
   const unit = s.current === 1 ? "DAY" : "DAYS";
   return `<svg xmlns="http://www.w3.org/2000/svg" width="860" height="272" viewBox="0 0 860 272">
-<title>Kafff_ (Kamal Araf)</title>
+<title>Kafff_ (Araf Kamal)</title>
 <style>${FONTS}
 .label{font:500 11px 'Sans',sans-serif;letter-spacing:1.8px;fill:#8A837A}
 .num{font:420 40px 'SansNum',sans-serif;fill:#1C1A17;letter-spacing:-0.5px;font-variant-numeric:lining-nums tabular-nums}
 .unit{font:500 13px 'Sans',sans-serif;letter-spacing:0.4px}
 </style>
 <rect x="0.5" y="0.5" width="859" height="271" rx="18" fill="#F7F3EC" stroke="#E6DED2"/>
-<text x="56" y="94" style="font:60px 'Serif',serif;fill:#1C1A17">Kafff_<tspan dx="16" style="font-size:32px;fill:#8A837A">(Kamal Araf)</tspan></text>
+<text x="56" y="94" style="font:60px 'Serif',serif;fill:#1C1A17">Kafff_<tspan dx="16" style="font-size:32px;fill:#8A837A">(Araf Kamal)</tspan></text>
 <line x1="56" y1="128" x2="804" y2="128" stroke="#E6DED2"/>
 ${row}
 <rect x="597" y="148" width="207" height="96" rx="14" fill="#F8E5E1"/>
