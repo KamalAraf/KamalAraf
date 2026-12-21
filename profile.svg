@@ -11,7 +11,7 @@
 <rect x="0.5" y="0.5" width="859" height="271" rx="18" fill="#F7F3EC" stroke="#E6DED2"/>
 <text x="56" y="94" style="font:60px 'Serif',serif;fill:#1C1A17">Kafff_<tspan dx="16" style="font-size:32px;fill:#8A837A">(Kamal Araf)</tspan></text>
 <line x1="56" y1="128" x2="804" y2="128" stroke="#E6DED2"/>
-<text x="56" y="174" class="label">COMMITS</text><text x="56" y="222" class="num">164</text><text x="243" y="174" class="label">PULL REQUESTS</text><text x="243" y="222" class="num">110</text><text x="430" y="174" class="label">CONTRIBUTIONS</text><text x="430" y="222" class="num">1,121</text>
+<text x="56" y="174" class="label">COMMITS</text><text x="56" y="222" class="num">167</text><text x="243" y="174" class="label">PULL REQUESTS</text><text x="243" y="222" class="num">0</text><text x="430" y="174" class="label">CONTRIBUTIONS</text><text x="430" y="222" class="num">1,122</text>
 <rect x="597" y="148" width="207" height="96" rx="14" fill="#F8E5E1"/>
 <text x="617" y="174" class="label" style="fill:#B0574B">STREAK · BEST 21</text>
 <text x="617" y="222" class="num" style="fill:#7E2F25">6<tspan dx="8" class="unit" style="fill:#B0574B">DAYS</tspan></text>
