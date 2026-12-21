@@ -1,3 +1,4 @@
-<img src="./profile.svg" width="100%" alt="Kafff_ (Kamal Araf): commits, pull requests, contributions and streak" />
+<img src="./profile.svg" width="100%" alt="Kafff_ (Kamal Araf): contributions, commits, visitors and streak" />
 
-<img src="https://visitor-badge.laobi.icu/badge?page_id=KamalAraf.KamalAraf&left_color=%238A837A&right_color=%23B0574B&left_text=visitors" alt="visitors" />
+<!-- visit counter pixel: the Action reads its count into profile.svg -->
+<img src="https://visitor-badge.laobi.icu/badge?page_id=KamalAraf.KamalAraf" width="1" height="1" alt="" />
